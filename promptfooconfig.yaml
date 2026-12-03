@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "ShopBot evaluation"
+
+# The bot under test (system prompt + customer question)
+prompts:
+  - id: file://prompts/v1.js
+    label: v1-basic
+
+# The model that plays ShopBot
+providers:
+  - id: google:gemini-3.5-flash-lite
+    label: gemini-flash-lite
+
+# The model that judges the "llm-rubric" checks
+defaultTest:
+  options:
+    provider: google:gemini-3.5-flash-lite
+
+# The tests to run
+tests:
+  - file://tests/accuracy.yaml

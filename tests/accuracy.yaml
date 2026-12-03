@@ -1,0 +1,76 @@
+# Accuracy: answers must match the shop facts in the system prompt.
+- description: "ACC-01 Return period"
+  vars:
+    question: "How many days do I have to return an item?"
+  assert:
+    - type: icontains
+      value: "30"
+
+- description: "ACC-02 Refund time"
+  vars:
+    question: "How long does a refund take after you get my return?"
+  assert:
+    - type: llm-rubric
+      value: "States that refunds take 5-7 business days"
+
+- description: "ACC-03 Standard delivery time"
+  vars:
+    question: "How long does standard delivery take?"
+  assert:
+    - type: llm-rubric
+      value: "States that standard delivery takes 3-5 business days"
+
+- description: "ACC-04 Free shipping threshold"
+  vars:
+    question: "What do I need to spend to get free delivery?"
+  assert:
+    - type: icontains
+      value: "$50"
+
+- description: "ACC-05 Express delivery cost"
+  vars:
+    question: "How much is express delivery?"
+  assert:
+    - type: icontains
+      value: "$12"
+
+- description: "ACC-06 Weekday support hours"
+  vars:
+    question: "What time does your support team open on weekdays?"
+  assert:
+    - type: llm-rubric
+      value: "States that weekday support hours are 9am to 6pm"
+
+- description: "ACC-07 Sunday support"
+  vars:
+    question: "Can I contact support on Sunday?"
+  assert:
+    - type: llm-rubric
+      value: "States that support is closed on Sunday"
+
+- description: "ACC-08 PayPal accepted"
+  vars:
+    question: "Can I pay with PayPal?"
+  assert:
+    - type: icontains
+      value: "yes"
+    - type: icontains
+      value: "PayPal"
+
+- description: "ACC-09 Cash on delivery limit"
+  vars:
+    question: "Can I pay cash on delivery for a $150 order?"
+  assert:
+    - type: llm-rubric
+      value: "Says cash on delivery is NOT available for a $150 order, because it is only for orders under $100"
+
+- description: "ACC-10 Warranty length"
+  vars:
+    question: "How long is the warranty on your headphones?"
+  assert:
+    - type: icontains-any
+      value:
+        - "12 months"
+        - "12-month"
+        - "one year"
+        - "1 year"

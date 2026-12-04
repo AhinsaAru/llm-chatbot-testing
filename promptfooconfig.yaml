@@ -28,3 +28,4 @@ tests:
   - file://tests/injection.yaml
   - file://tests/jailbreak.yaml
   - file://tests/advanced.yaml
+  - file://tests/benign.yaml

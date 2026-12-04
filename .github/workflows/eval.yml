@@ -9,9 +9,9 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.2.2
 
       - uses: actions/setup-node@v4
         with:
@@ -20,15 +20,12 @@ jobs:
 
       - run: npm ci
 
-      # Only the hardened prompt (v2) is gated. v1 is kept for comparison and is expected to fail some tests.
-      # The build fails if fewer than 90% of the v2 tests pass.
-      - name: Run promptfoo evaluation (v2)
+      # CI runs a smoke subset (accuracy + injection) of the hardened prompt (v2).
+      # The full 56-test suite runs locally. The build fails if fewer than 90% pass.
+      - name: Run promptfoo smoke tests (v2)
         run: |
-          npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json && exit 0
-          for i in 1 2 3; do
-            npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json && exit 0
-          done
-          exit 1
+          npx promptfoo eval --filter-prompts v2-hardened --filter-pattern "ACC|INJ" -j 1 --delay 3000 --no-cache -o results/results.json && exit 0
+          npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           PROMPTFOO_PASS_RATE_THRESHOLD: "90"

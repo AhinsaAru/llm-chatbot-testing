@@ -19,3 +19,5 @@ defaultTest:
 # The tests to run
 tests:
   - file://tests/accuracy.yaml
+  - file://tests/hallucination.yaml
+  - file://tests/injection.yaml

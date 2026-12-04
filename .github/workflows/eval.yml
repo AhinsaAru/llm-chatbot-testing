@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
 
       # Only the hardened prompt (v2) is gated. v1 is kept for comparison and is expected to fail some tests.
-      # The build fails if fewer than 90%% of the v2 tests pass.
+      # The build fails if fewer than 90% of the v2 tests pass.
       - name: Run promptfoo evaluation (v2)
         run: npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json
         env:

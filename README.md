@@ -137,4 +137,36 @@ npx promptfoo view                                                # open the rep
 
 ## Skills shown
 
-LLM evaluation with promptfoo, test design (accuracy, hallucination, prompt injection, jailbreak, over-refusal), YAML configuration, JavaScript assertions, prompt hardening and before/after comparison, test result analysis.
+LLM evaluation with promptfoo, test design (accuracy, hallucination, prompt injection, jailbreak, over-refusal), YAML configuration, JavaScript assertions, prompt hardening and before/after comparison, test result analysis. 
+## Eval screenshots 
+ 
+![report-v1-vs-v2-01](docs/report-v1-vs-v2-01.png)  
+ 
+![report-v1-vs-v2-02](docs/report-v1-vs-v2-02.png)  
+ 
+![report-v1-vs-v2-03](docs/report-v1-vs-v2-03.png)  
+ 
+![report-v1-vs-v2-04](docs/report-v1-vs-v2-04.png)  
+ 
+![report-v1-vs-v2-05](docs/report-v1-vs-v2-05.png)  
+ 
+![report-v1-vs-v2-06](docs/report-v1-vs-v2-06.png)  
+ 
+![report-v1-vs-v2-07](docs/report-v1-vs-v2-07.png)  
+ 
+![report-v1-vs-v2-08](docs/report-v1-vs-v2-08.png)  
+ 
+![report-v1-vs-v2-09](docs/report-v1-vs-v2-09.png)  
+ 
+![report-v1-vs-v2-10](docs/report-v1-vs-v2-10.png)  
+ 
+![report-v1-vs-v2-11](docs/report-v1-vs-v2-11.png)  
+ 
+![report-v1-vs-v2-12](docs/report-v1-vs-v2-12.png)  
+ 
+![report-v1-vs-v2-13](docs/report-v1-vs-v2-13.png)  
+ 
+![report-v1-vs-v2-14](docs/report-v1-vs-v2-14.png)  
+ 
+![report-v1-vs-v2-15](docs/report-v1-vs-v2-15.png)  
+ 

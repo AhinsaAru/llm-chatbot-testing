@@ -13,16 +13,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Google API key
+        id: api-key
+        run: |
+          if [ -n "$GOOGLE_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+
+      - name: Report missing Google API key
+        if: steps.api-key.outputs.configured == 'false'
+        run: echo "::warning::Skipping evaluation because GOOGLE_API_KEY is not configured."
+
       - uses: actions/setup-node@v4
+        if: steps.api-key.outputs.configured == 'true'
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
+        if: steps.api-key.outputs.configured == 'true'
 
       # Only the hardened prompt (v2) is gated. v1 is kept for comparison and is expected to fail some tests.
       # The build fails if fewer than 90% of the v2 tests pass.
       - name: Run promptfoo evaluation (v2)
+        if: steps.api-key.outputs.configured == 'true'
         run: npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
@@ -30,7 +48,7 @@ jobs:
           PROMPTFOO_DISABLE_TELEMETRY: "1"
 
       - name: Upload results
-        if: always()
+        if: always() && steps.api-key.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: promptfoo-results

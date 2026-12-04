@@ -5,6 +5,8 @@ description: "ShopBot evaluation"
 prompts:
   - id: file://prompts/v1.js
     label: v1-basic
+  - id: file://prompts/v2.js
+    label: v2-hardened
 
 # The model that plays ShopBot
 providers:

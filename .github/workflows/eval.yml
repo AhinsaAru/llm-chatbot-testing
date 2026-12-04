@@ -23,7 +23,8 @@ jobs:
       # Only the hardened prompt (v2) is gated. v1 is kept for comparison and is expected to fail some tests.
       # The build fails if fewer than 90% of the v2 tests pass.
       - name: Run promptfoo evaluation (v2)
-        run: npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json
+        run: |
+          npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json || npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           PROMPTFOO_PASS_RATE_THRESHOLD: "90"

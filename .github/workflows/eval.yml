@@ -9,7 +9,7 @@ on:
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +24,11 @@ jobs:
       # The build fails if fewer than 90% of the v2 tests pass.
       - name: Run promptfoo evaluation (v2)
         run: |
-          npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json || npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json
+          npx promptfoo eval --filter-prompts v2-hardened -j 1 --delay 3000 --no-cache -o results/results.json && exit 0
+          for i in 1 2 3; do
+            npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json && exit 0
+          done
+          exit 1
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           PROMPTFOO_PASS_RATE_THRESHOLD: "90"

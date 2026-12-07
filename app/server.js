@@ -106,4 +106,8 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`ShopBot running on port ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`ShopBot running on port ${PORT}`));
+}
+
+module.exports = app;

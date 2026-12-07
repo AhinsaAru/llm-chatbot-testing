@@ -20,5 +20,8 @@
   "homepage": "https://github.com/AhinsaAru/llm-chatbot-testing#readme",
   "devDependencies": {
     "promptfoo": "^0.127.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

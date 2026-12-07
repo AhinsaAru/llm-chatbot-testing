@@ -68,19 +68,32 @@ app.post('/chat', async (req, res) => {
 
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: 'user', parts: [{ text: message }] }],
-      }),
+    const body = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: [{ role: 'user', parts: [{ text: message }] }],
     });
-    const data = await response.json();
-    if (!response.ok) {
-      const status = response.status === 503 || response.status === 429 ? 503 : 502;
-      return res.status(status).json({ error: 'The model is busy. Please try again.' });
+
+    let response;
+    let data;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
+        body,
+      });
+      data = await response.json().catch(() => ({}));
+      if (response.ok || ![429, 500, 503].includes(response.status)) break;
+      await new Promise((r) => setTimeout(r, attempt * 1500));
     }
+
+    if (!response.ok) {
+      console.error('Gemini error', response.status, JSON.stringify(data).slice(0, 300));
+      const busy = [429, 503].includes(response.status);
+      return res.status(busy ? 503 : 502).json({
+        error: busy ? 'The model is busy. Please try again.' : 'The model request failed.',
+      });
+    }
+
     const parts = data.candidates?.[0]?.content?.parts || [];
     const reply = parts.map((p) => p.text || '').join('').trim();
     if (!reply) {

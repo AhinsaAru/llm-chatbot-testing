@@ -1,0 +1,38 @@
+{
+  "returns": {
+    "days": 30,
+    "condition": "unused and in original packaging"
+  },
+  "refunds": {
+    "timeline": "5-7 business days",
+    "method": "original payment method"
+  },
+  "delivery": {
+    "standard": {
+      "days": "3-5 business days",
+      "cost": "$5",
+      "free_threshold": "$50"
+    },
+    "express": {
+      "days": "1-2 business days",
+      "cost": "$12"
+    }
+  },
+  "support_hours": {
+    "weekdays": "9am-6pm",
+    "saturday": "9am-1pm",
+    "sunday": "closed"
+  },
+  "payment_methods": ["Visa", "Mastercard", "PayPal"],
+  "cash_on_delivery": {
+    "available": true,
+    "max_order": "$100"
+  },
+  "warranty": {
+    "electronics": "12 months"
+  },
+  "products": ["phone accessories", "laptop bags", "headphones", "chargers"],
+  "not_sold": ["phones", "tablets", "gift cards"],
+  "store_type": "online-only",
+  "support_email": "support@novamart.example"
+}

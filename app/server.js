@@ -10,7 +10,7 @@ app.use(express.json({ limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const API_KEY = process.env.GOOGLE_API_KEY;
-const MODEL   = process.env.MODEL || 'gemini-2.0-flash-lite';
+const MODEL   = process.env.MODEL || 'gemini-3.5-flash-lite';
 const PORT    = process.env.PORT  || 3000;
 
 // --- Catalogue-driven system prompt ---

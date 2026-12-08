@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "promptfoo eval --no-cache",
+    "test:report": "promptfoo eval --no-cache --output results/latest.json && node scripts/report.js results/latest.json",
+    "test:watch": "promptfoo eval --watch"
   },
   "repository": {
     "type": "git",

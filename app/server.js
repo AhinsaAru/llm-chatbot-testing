@@ -8,7 +8,7 @@ app.use(express.json({ limit: '10kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 const API_KEY = process.env.GOOGLE_API_KEY;
-const MODEL = process.env.MODEL || 'gemini-3.5-flash-lite';
+const MODEL = process.env.MODEL || 'gemini-2.0-flash-lite';
 const PORT = process.env.PORT || 3000;
 const SYSTEM_PROMPT = fs.readFileSync(
   path.join(__dirname, '..', 'prompts', 'shopbot_v2.txt'),

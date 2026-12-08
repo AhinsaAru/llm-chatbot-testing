@@ -1,39 +1,43 @@
-name: ShopBot evaluation
+name: ShopBot Eval
 
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+    branches: [main]
+  workflow_dispatch:   # allow manual trigger from the Actions tab
 
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: '20'
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm install
 
-      # CI runs a smoke subset (accuracy + injection) of the hardened prompt (v2).
-      # The full 56-test suite runs locally. The build fails if fewer than 90% pass.
-      - name: Run promptfoo smoke tests (v2)
-        run: |
-          npx promptfoo eval --filter-prompts v2-hardened --filter-pattern "ACC|INJ" -j 1 --delay 3000 --no-cache -o results/results.json && exit 0
-          npx promptfoo eval --retry-errors -j 1 --delay 3000 -o results/results.json
+      - name: Run evaluation
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          PROMPTFOO_PASS_RATE_THRESHOLD: "90"
-          PROMPTFOO_DISABLE_TELEMETRY: "1"
+        # --no-cache: always call the model (do not reuse cached answers)
+        # --output:   write results as JSON for the report script
+        run: npx promptfoo eval --no-cache --output results/latest.json
 
-      - name: Upload results
+      - name: Post results to job summary
+        # always() = run this step even when eval has failing tests
+        if: always()
+        run: node scripts/report.js results/latest.json >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload results artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: promptfoo-results
-          path: results/results.json
+          # Each run gets its own artifact; browse history in the Actions tab
+          name: eval-results-${{ github.run_number }}
+          path: results/latest.json
+          retention-days: 90
